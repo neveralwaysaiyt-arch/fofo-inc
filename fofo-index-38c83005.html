@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Fofo Inc">
+<meta name="theme-color" content="#FFF6EC">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="format-detection" content="telephone=no">
+<!--ICON-->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMC4zNSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkMxNzgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjU1IiBzdG9wLWNvbG9yPSIjRkY5QTZFIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0ZGN0E2QiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CgogIDwhLS0gZnVsbC1ibGVlZCB3YXJtIGdyb3VuZDsgaU9TIGFuZCBBbmRyb2lkIGFwcGx5IHRoZWlyIG93biBtYXNrIC0tPgogIDxyZWN0IHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIGZpbGw9InVybCgjYmcpIi8+CgogIDwhLS0gdGhlIGNoYXJhY3RlcjogYSByb3VuZCBmYWNlIHdpdGggb25lIGhhbmQgdXAsIGFza2luZyAtLT4KICA8Y2lyY2xlIGN4PSI0ODYiIGN5PSI0ODYiIHI9IjI4MiIgZmlsbD0iI0ZGRDlCOCIvPgogIDxlbGxpcHNlIGN4PSI0MDQiIGN5PSI0NTAiIHJ4PSI0NCIgcnk9IjUyIiBmaWxsPSIjM0EyQTI0Ii8+CiAgPGVsbGlwc2UgY3g9IjU3OCIgY3k9IjQ1MCIgcng9IjQ0IiByeT0iNTIiIGZpbGw9IiMzQTJBMjQiLz4KICA8ZWxsaXBzZSBjeD0iMzAwIiBjeT0iNTU2IiByeD0iNTQiIHJ5PSIzNiIgZmlsbD0iI0ZGQjA4QyIvPgogIDxlbGxpcHNlIGN4PSI2NzIiIGN5PSI1NTYiIHJ4PSI1NCIgcnk9IjM2IiBmaWxsPSIjRkZCMDhDIi8+CiAgPHBhdGggZD0iTTQwNCA1NjZxODIgODggMTY0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNBMkEyNCIgc3Ryb2tlLXdpZHRoPSIzNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CgogIDwhLS0gdGhlIHJhaXNlZCBoYW5kLCBpbiBjcmVhbSBzbyBpdCByZWFkcyBhZ2FpbnN0IHRoZSB3YXJtIGdyb3VuZCAtLT4KICA8ZyBmaWxsPSIjRkZGNkVDIj4KICAgIDxjaXJjbGUgY3g9Ijc3MiIgY3k9IjMyMiIgcj0iNzYiLz4KICAgIDxyZWN0IHg9IjcwNiIgeT0iMTc2IiB3aWR0aD0iNTAiIGhlaWdodD0iMTMyIiByeD0iMjUiIHRyYW5zZm9ybT0icm90YXRlKC0xMCA3MzEgMjQyKSIvPgogICAgPHJlY3QgeD0iNzYyIiB5PSIxNjAiIHdpZHRoPSI1MCIgaGVpZ2h0PSIxNDYiIHJ4PSIyNSIgdHJhbnNmb3JtPSJyb3RhdGUoMSA3ODcgMjMzKSIvPgogICAgPHJlY3QgeD0iODIwIiB5PSIxODYiIHdpZHRoPSI0OCIgaGVpZ2h0PSIxMjQiIHJ4PSIyNCIgdHJhbnNmb3JtPSJyb3RhdGUoMTIgODQ0IDI0OCkiLz4KICA8L2c+CiAgPGcgc3Ryb2tlPSIjRkY4RjYzIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMC44NSI+CiAgICA8bGluZSB4MT0iNzQyIiB5MT0iMjUyIiB4Mj0iNzQ2IiB5Mj0iMjEyIi8+CiAgICA8bGluZSB4MT0iNzk2IiB5MT0iMjQ2IiB4Mj0iNzk4IiB5Mj0iMjA0Ii8+CiAgICA8bGluZSB4MT0iODUwIiB5MT0iMjU4IiB4Mj0iODU2IiB5Mj0iMjIwIi8+CiAgPC9nPgo8L3N2Zz4K">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAD4klEQVR4nJxWTUwTQRT+tl2spZS/EqkoJUT8QUPUKEqiHjxo4s3Egyc1UU8a8aYX49WD8WKiMZ6MFw+ePHjwJ1FESfyJCGokEKIgCshPW9paSrs7zuzOdmd2t4X4snmZffPm/c97o5IXlwEFhDCsE4oY5hS6hotCJH4KBrL5+ZrzqGzb3KOYfkUOAlsKMcRInA4KbH4icarQBOtMWyR7ddtetwclfXJ7IOqXPIA3pfyuQBE9oFi3rCjjEymXMye/4mMkM8q6kQBNXrspIj/DClr3IBDG4W7UxxCKMIpu8/v4GSbLIBFLLj+vc4o/iJpGRGIIVIMoNk+gCh2H0LgFWgHBOhw4gWgbF8UkEJXbwqOmOOtE8aOxDbVRVARQBF1DOo6JYWRSSCfZb6iWHamsQybJKGTZHCgGroti7WZJtAk+P6ob0B7B9DhTU1hC6w74VGzag2wK8WlRpupdG1R6ZD2at6IMUCOiLUzTqqClWMX8bxR0uYp0151kka1E02asBMK1ok78HDZiDq6DVZFnnbR0wO9fkQItj2ycr2kCqAINXIfOakH0wMoBNb/KtmtpKf+s90Pn9i1rGupMytDI2FxiYV9nB+eYHUViAfE4xr5B0+SbRHOgu3IQDIsm3r7/6OHjl7GmNQ9uXaW/E5MzZy5dp4sbV8517bKSlM9i9KvRnZx16JWDQEhUkP6bpTiXL5i/2cVF7lkhbzNVhkp1WYcHCiMHq0QFJ48dJoQc2r/b/N3Qsu78qaM0RF07hRoLBuWeVuyvUMi9i84uGG3Ghm34M4WlHEJh1EfgCYtZzM2yRaQBizn0vSlaLfcidxWlkuzw/BzSacxMUf7uqzdfvR0wxc7Fk2cvXR+bmEIijoUk++iCZlgH/1gVmVOEYa8cpBawOojmGHI5Flzg9PEjl6/dfdLzvqG+5kVf/5GDe2PrGlnBBFYz/nA1BgddOeBrhdzttmYe7NhtbEesVYzH9Mz8u4GhdCa7dVPL9vY2KVapFHp6jTAQfrwoh2ogdy54aKY9rrMLNbVYFgoF9LxGKiPEQIqHz7xvFrYyUdDQ/xH5/PIKBr4gmbayCCGj/D77eDZMHeb9NvcyWTx/jvHxkqITSTx9iR8T1hSBPUXsGeO4B4AUR9oXP33Gr0k0NSFUiVAIFRWstNIZxBMY+c7FSXF3Tn/V6nwG9qyE6VlMzThntfO9pJRaq9zBYn4ccw2e7wlwHebNd8/BIr/Ui5RSVpT1z/OVJ4DKsgoiT2bHC64Y5eX88wK15FvT20Yvq8uCu4pke11vTTG+WAGo0nu4vNX6iiS6FBC5fkmJVyb+RzqFfwAAAP//G5HePgAAAAZJREFUAwAliozHXxoqYAAAAABJRU5ErkJggg==">
+<!--/ICON-->
+<title>Fofo Inc</title>
+<style>
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{
+    margin:0; height:100%; overflow:hidden;
+    background:#FFF6EC;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded",system-ui,sans-serif;
+    -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+    overscroll-behavior:none; touch-action:manipulation;
+  }
+  #app{
+    height:100vh; height:100dvh; display:flex; flex-direction:column;
+    padding:calc(env(safe-area-inset-top) + 2.2vmin) 2.6vmin calc(env(safe-area-inset-bottom) + 2.6vmin);
+    gap:2.6vmin;
+  }
+  #tiles{
+    flex:1 1 62%; min-height:0; display:grid;
+    grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:2.6vmin;
+  }
+  .tile{
+    border:0; padding:0; margin:0; width:100%; height:100%;
+    border-radius:6vmin; display:flex; align-items:center; justify-content:center;
+    background:#fff; position:relative; overflow:hidden;
+    box-shadow:0 1.6vmin 3vmin rgba(150,110,70,.16), inset 0 -.9vmin 0 rgba(150,110,70,.07);
+    transition:transform .1s cubic-bezier(.2,1.4,.4,1), box-shadow .1s ease;
+    cursor:pointer;
+  }
+  .tile svg{ width:70%; height:70%; display:block; position:relative; z-index:1; }
+  .tile:active{
+    transform:scale(.94);
+    box-shadow:0 .6vmin 1.4vmin rgba(150,110,70,.18), inset 0 -.5vmin 0 rgba(150,110,70,.06);
+  }
+  .tile.sent{ animation:nudge .4s cubic-bezier(.2,1.4,.4,1); }
+  @keyframes nudge{ 40%{ transform:scale(.9) rotate(-2deg); } 70%{ transform:scale(1.03) rotate(1deg); } }
+
+  #rec{
+    flex:1 1 34%; min-height:0; width:100%; border:0; padding:0; margin:0;
+    border-radius:6vmin; position:relative; overflow:hidden;
+    background:linear-gradient(165deg,#FF9A5B 0%,#FF5E8A 55%,#FF4D8D 100%);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 2vmin 3.6vmin rgba(255,90,120,.34), inset 0 -1.2vmin 0 rgba(180,30,80,.18);
+    transition:transform .1s cubic-bezier(.2,1.4,.4,1), filter .1s ease;
+    cursor:pointer;
+  }
+  #rec::before{
+    content:""; position:absolute; width:46vmin; height:46vmin; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,255,255,.35) 0%, rgba(255,255,255,0) 70%);
+  }
+  #rec::after{
+    content:""; position:absolute; width:30vmin; height:30vmin; border-radius:50%;
+    border:.8vmin solid rgba(255,255,255,.45);
+    animation:pulse 2.8s ease-out infinite;
+  }
+  @keyframes pulse{
+    0%{ transform:scale(.6); opacity:.85; }
+    70%{ transform:scale(1.25); opacity:0; }
+    100%{ transform:scale(1.25); opacity:0; }
+  }
+  #rec svg{ width:42%; height:42%; display:block; position:relative; z-index:1; }
+  #rec:active{ transform:scale(.965); filter:brightness(1.05); }
+  #rec.listening{ background:linear-gradient(165deg,#7BE495 0%,#2FB86E 100%); }
+  #rec.listening::after{ animation:pulse 1s ease-out infinite; }
+
+  /* The "it worked" screen */
+  #done{
+    position:fixed; inset:0; z-index:50; display:none;
+    align-items:center; justify-content:center; background:#4ECB71;
+  }
+  #done.on{ display:flex; }
+  .disc{
+    width:56vmin; height:56vmin; border-radius:50%; background:#fff;
+    display:grid; place-items:center; box-shadow:0 2.4vmin 5vmin rgba(20,80,40,.22);
+    animation:pop .3s cubic-bezier(.2,1.5,.4,1);
+  }
+  @keyframes pop{ from{ transform:scale(.8); opacity:.3; } to{ transform:scale(1); opacity:1; } }
+  .disc svg{ width:64%; height:64%; display:block; }
+  .disc svg path{
+    stroke:#3FBF68; stroke-width:12; fill:none; stroke-linecap:round; stroke-linejoin:round;
+    stroke-dasharray:90; stroke-dashoffset:90; animation:draw .32s .08s ease forwards;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  .confetti{ position:absolute; inset:0; pointer-events:none; }
+  .confetti i{
+    position:absolute; left:50%; top:50%; width:2.6vmin; height:2.6vmin; border-radius:50%;
+    opacity:0; animation:fly .85s cubic-bezier(.2,.8,.4,1) forwards;
+  }
+  @keyframes fly{
+    0%{ opacity:0; transform:translate(-50%,-50%) scale(.4); }
+    25%{ opacity:.95; }
+    100%{ opacity:0; transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1); }
+  }
+
+  @media (orientation:landscape){
+    #app{ flex-direction:row; }
+    #tiles{ flex:1 1 68%; }
+    #rec{ flex:0 0 28%; height:100%; }
+  }
+
+  /* The grown-up sheet: only ever seen once, before she uses it. */
+  #setup{
+    position:fixed; inset:0; z-index:90; background:#FFF6EC; overflow:auto;
+    display:grid; place-content:center; grid-auto-rows:min-content;
+    -webkit-overflow-scrolling:touch;
+    padding:calc(env(safe-area-inset-top) + 24px) 18px calc(env(safe-area-inset-bottom) + 24px);
+    -webkit-user-select:text; user-select:text;
+  }
+  #setup .sheet{
+    max-width:560px; margin:0 auto; background:#fff; border-radius:22px; padding:26px 22px 20px;
+    box-shadow:0 18px 40px rgba(150,110,70,.16);
+  }
+  #setup .kicker{ font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:#B08A6A; }
+  #setup h1{ font-size:24px; margin:6px 0 12px; color:#3A2A24; }
+  #setup p{ font-size:15px; line-height:1.5; color:#5B4636; margin:0 0 14px; }
+  #setup code{ font-family:ui-monospace,Menlo,monospace; font-size:13px; background:#F6EFE6; padding:2px 5px; border-radius:5px; }
+  #setup input{
+    width:100%; font-size:16px; padding:14px 12px; border-radius:12px; border:1.5px solid #E7DCCD;
+    background:#FFFDFA; color:#3A2A24; font-family:inherit;
+  }
+  #setup button{
+    width:100%; margin-top:12px; padding:16px; border:0; border-radius:14px; background:#14110F; color:#fff;
+    font-size:17px; font-weight:700; font-family:inherit;
+  }
+  #setup button[disabled]{ opacity:.6; }
+  #setup .msg{ margin:12px 0 0; font-size:14px; color:#B4453C; min-height:18px; }
+  #setup .fine{ font-size:13px; color:#9C8C7C; margin:8px 0 0; }
+
+  /* The record button asking again, when the microphone was refused. */
+  #rec.refused{ animation:refuse .42s ease 2; }
+  @keyframes refuse{
+    0%,100%{ transform:translateX(0); }
+    30%{ transform:translateX(-1.6vmin); }
+    70%{ transform:translateX(1.6vmin); }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FE3FF"/><stop offset="1" stop-color="#2FB0E8"/></linearGradient>
+    <linearGradient id="gApple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8F7C"/><stop offset="1" stop-color="#F04E4A"/></linearGradient>
+    <linearGradient id="gHand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD1AC"/><stop offset="1" stop-color="#FFA96F"/></linearGradient>
+    <linearGradient id="gBall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFDE7A"/><stop offset="1" stop-color="#FFB01F"/></linearGradient>
+    <linearGradient id="gAlert" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFAE5C"/><stop offset="1" stop-color="#F04A3C"/></linearGradient>
+  </defs>
+</svg>
+
+<div id="app">
+  <main id="tiles"></main>
+  <button id="rec" aria-label="Say something"></button>
+</div>
+
+<input id="pick" type="file" accept="audio/*" capture="microphone" style="position:fixed;left:-9999px;top:0;opacity:0;">
+
+<div id="done" aria-hidden="true">
+  <div class="confetti" id="confetti"></div>
+  <div class="disc"><svg viewBox="0 0 100 100"><path d="M25 53 L44 72 L77 31"/></svg></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var TILES = [
+    { k:'water', e:'\uD83D\uDCA7', label:'Water', color:'#2E9BFF' },
+    { k:'snack', e:'\uD83C\uDF4E', label:'Snack', color:'#FF9F2E' },
+    { k:'help',  e:'\uD83D\uDE4B', label:'Help',  color:'#FF5F8A' },
+    { k:'play',  e:'\uD83E\uDDF8', label:'Play',  color:'#9B6BFF' }
+  ];
+
+  /* Warm, soft beds for the characters. The colour the server sends is still
+     used for the email and the control panel; here everything is candy. */
+  var TINT = { water:'#D8F1FF', snack:'#FFE7D6', help:'#D9F6E4', play:'#EADFFF' };
+
+  /* Nothing blocks the microphone on a page GitHub serves, so the one-tap
+     recorder is the real path here: tap, speak, tap, gone. Where the browser
+     has no recorder at all the button stays hidden, because on an iPad the
+     fallback opens the camera and records video instead. */
+  var CAN_RECORD = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+  var MIC = CAN_RECORD;
+  var VOICE = CAN_RECORD;
+  var $ = function (id) { return document.getElementById(id); };
+  var tilesEl = $('tiles'), recEl = $('rec'), pickEl = $('pick'), doneEl = $('done'), confettiEl = $('confetti');
+
+  /* ---------- manifest (so it installs like a real app) ---------- */
+  (function () {
+    var mf = {
+      name: 'Fofo Inc', short_name: 'Fofo Inc', display: 'standalone',
+      background_color: '#FFF6EC', theme_color: '#FFF6EC',
+      start_url: location.pathname,
+      icons: [{ src: 'icon.png', sizes: '512x512', type: 'image/png' }]
+    };
+    var ml = document.createElement('link');
+    ml.rel = 'manifest';
+    ml.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(mf));
+    document.head.appendChild(ml);
+  })();
+
+  /* ---------- the characters ---------- */
+  function face(cy) {
+    var y = cy || 58;
+    return '<ellipse cx="41" cy="' + y + '" rx="4.6" ry="5.6" fill="#3A2A24"/>' +
+      '<ellipse cx="59" cy="' + y + '" rx="4.6" ry="5.6" fill="#3A2A24"/>' +
+      '<circle cx="42.7" cy="' + (y - 2) + '" r="1.7" fill="#fff"/>' +
+      '<circle cx="60.7" cy="' + (y - 2) + '" r="1.7" fill="#fff"/>' +
+      '<path d="M44 ' + (y + 9) + ' q6 6.5 12 0" stroke="#3A2A24" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="31" cy="' + (y + 7) + '" r="5.2" fill="#FF7A9A" opacity=".38"/>' +
+      '<circle cx="69" cy="' + (y + 7) + '" r="5.2" fill="#FF7A9A" opacity=".38"/>';
+  }
+
+  var ART = {
+    water:
+      '<svg viewBox="0 0 100 100">' +
+        '<ellipse cx="50" cy="93" rx="16" ry="3" fill="#2FB0E8" opacity=".16"/>' +
+        '<rect x="38" y="4" width="24" height="13" rx="5" fill="#2F8FD8"/>' +
+        '<rect x="43.5" y="15" width="13" height="11" fill="#D8F1FF"/>' +
+        '<path d="M50 24c-14 0-23 7-23 17v37c0 9 8 14 23 14s23-5 23-14V41c0-10-9-17-23-17z" fill="#E8F7FF" stroke="#7FCDEF" stroke-width="3"/>' +
+        '<path d="M28.5 47c7 4 14-3 21.5 0s14.5-4 21.5 0v31c0 9-8 14-21.5 14s-21.5-5-21.5-14z" fill="url(#gWater)" opacity=".92"/>' +
+        '<rect x="34" y="40" width="5" height="26" rx="2.5" fill="#fff" opacity=".55"/>' +
+        face(60) +
+      '</svg>',
+
+    snack:
+      '<svg viewBox="0 0 100 100">' +
+        '<ellipse cx="50" cy="92" rx="21" ry="3.2" fill="#F04E4A" opacity=".15"/>' +
+        '<path d="M52 25c5-14 19-17 24-15 1 13-12 21-24 15z" fill="#63C96A"/>' +
+        '<rect x="46.6" y="10" width="6" height="20" rx="3" fill="#8B5E3C"/>' +
+        '<path d="M50 33C40 23 20 27 20 51c0 22 14 40 30 40s30-18 30-40c0-24-20-28-30-18z" fill="url(#gApple)"/>' +
+        '<path d="M50 33c-4-4-9-6-14-6 3 4 6 7 9 9z" fill="#C93B38" opacity=".35"/>' +
+        '<ellipse cx="32" cy="48" rx="5" ry="8.4" fill="#fff" opacity=".45" transform="rotate(-22 32 48)"/>' +
+        face(60) +
+      '</svg>',
+
+    help:
+      '<svg viewBox="0 0 100 100">' +
+        '<ellipse cx="50" cy="92" rx="19" ry="3.2" fill="#7CC6FF" opacity=".2"/>' +
+        '<rect x="63" y="9" width="12.5" height="36" rx="6.2" fill="#FFC49B" transform="rotate(9 69 27)"/>' +
+        '<circle cx="71.5" cy="10.5" r="7.8" fill="#FFD1AC"/>' +
+        '<rect x="40" y="77" width="9.5" height="15" rx="4.7" fill="#5B6FC0"/>' +
+        '<rect x="50.5" y="77" width="9.5" height="15" rx="4.7" fill="#5B6FC0"/>' +
+        '<rect x="34" y="42" width="32" height="40" rx="16" fill="#7CC6FF"/>' +
+        '<circle cx="50" cy="30" r="16.5" fill="#FFD1AC"/>' +
+        '<ellipse cx="44" cy="30" rx="3.4" ry="4.1" fill="#3A2A24"/>' +
+        '<ellipse cx="56" cy="30" rx="3.4" ry="4.1" fill="#3A2A24"/>' +
+        '<circle cx="45.2" cy="28.5" r="1.2" fill="#fff"/>' +
+        '<circle cx="57.2" cy="28.5" r="1.2" fill="#fff"/>' +
+        '<path d="M45 36.5q5 4.6 10 0" stroke="#3A2A24" stroke-width="2.9" fill="none" stroke-linecap="round"/>' +
+        '<circle cx="35.5" cy="35" r="4" fill="#FF7A9A" opacity=".4"/>' +
+        '<circle cx="64.5" cy="35" r="4" fill="#FF7A9A" opacity=".4"/>' +
+      '</svg>',
+
+    play:
+      '<svg viewBox="0 0 100 100">' +
+        '<ellipse cx="50" cy="93" rx="26" ry="3" fill="#5AA9F0" opacity=".16"/>' +
+        '<rect x="17" y="50" width="13" height="13" rx="4.5" fill="#8AC8FA"/>' +
+        '<rect x="35" y="50" width="13" height="13" rx="4.5" fill="#8AC8FA"/>' +
+        '<rect x="10" y="58" width="50" height="28" rx="8" fill="#5AA9F0"/>' +
+        '<rect x="50" y="17" width="13" height="13" rx="4.5" fill="#FFDC80"/>' +
+        '<rect x="68" y="17" width="13" height="13" rx="4.5" fill="#FFDC80"/>' +
+        '<rect x="42" y="25" width="48" height="31" rx="8" fill="#FFC24B"/>' +
+        '<ellipse cx="52" cy="34" rx="4.4" ry="3" fill="#fff" opacity=".5" transform="rotate(-25 52 34)"/>' +
+        '<ellipse cx="59" cy="38" rx="3.3" ry="4" fill="#3A2A24"/>' +
+        '<ellipse cx="73" cy="38" rx="3.3" ry="4" fill="#3A2A24"/>' +
+        '<circle cx="60.2" cy="36.5" r="1.2" fill="#fff"/>' +
+        '<circle cx="74.2" cy="36.5" r="1.2" fill="#fff"/>' +
+        '<path d="M61 45.5q5 4.6 10 0" stroke="#3A2A24" stroke-width="2.9" fill="none" stroke-linecap="round"/>' +
+        '<circle cx="54" cy="43.5" r="3.1" fill="#FF7A9A" opacity=".42"/>' +
+        '<circle cx="78" cy="43.5" r="3.1" fill="#FF7A9A" opacity=".42"/>' +
+      '</svg>',
+
+    voice:
+      '<svg viewBox="0 0 100 100">' +
+        '<rect x="36" y="6" width="28" height="46" rx="14" fill="#fff"/>' +
+        '<ellipse cx="45" cy="26" rx="3.1" ry="3.8" fill="#3A2A24"/>' +
+        '<ellipse cx="57" cy="26" rx="3.1" ry="3.8" fill="#3A2A24"/>' +
+        '<path d="M45 35q5 4.4 10 0" stroke="#3A2A24" stroke-width="2.8" fill="none" stroke-linecap="round"/>' +
+        '<path d="M26 44v5a24 24 0 0 0 48 0v-5" stroke="#fff" stroke-width="7.5" fill="none" stroke-linecap="round"/>' +
+        '<rect x="46.4" y="71" width="7.2" height="13" rx="3.6" fill="#fff"/>' +
+        '<rect x="32" y="82" width="36" height="7.5" rx="3.75" fill="#fff"/>' +
+      '</svg>'
+  };
+
+  /* ---------- sound: made in the browser, no files to load ---------- */
+  var actx = null;
+  function audio() {
+    if (!actx) {
+      try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { actx = null; }
+    }
+    if (actx && actx.state === 'suspended') { try { actx.resume(); } catch (e) {} }
+    return actx;
+  }
+  function tone(freq, at, dur, gain, type, glideTo) {
+    var a = audio(); if (!a) return;
+    var o = a.createOscillator(), g = a.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(freq, a.currentTime + at);
+    if (glideTo) {
+      try { o.frequency.exponentialRampToValueAtTime(glideTo, a.currentTime + at + dur); } catch (e) {}
+    }
+    g.gain.setValueAtTime(0, a.currentTime + at);
+    g.gain.linearRampToValueAtTime(gain, a.currentTime + at + 0.018);
+    g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + at + dur);
+    o.connect(g); g.connect(a.destination);
+    o.start(a.currentTime + at); o.stop(a.currentTime + at + dur + 0.02);
+  }
+  /* Quiet on purpose: soft edges, short tails, nothing above a gentle gain,
+     so the tenth tap in a row is still pleasant. All generated here. */
+  function pop()   { tone(520, 0, 0.11, 0.075, 'triangle', 300); }
+  function click() { tone(660, 0, 0.06, 0.05, 'triangle', 590); }
+  function chime() {
+    tone(523.25, 0,    0.17, 0.075, 'triangle');
+    tone(659.25, 0.07, 0.19, 0.07,  'triangle');
+    tone(783.99, 0.14, 0.34, 0.065, 'triangle');
+    tone(1567.98, 0.14, 0.20, 0.018, 'sine');
+  }
+  function boop()  { tone(340, 0, 0.13, 0.06, 'sine', 215); }
+
+  /* ---------- build the tiles ---------- */
+  TILES.forEach(function (t) {
+    var b = document.createElement('button');
+    b.className = 'tile';
+    b.style.background = TINT[t.k] || tintOf(t.color);
+    b.innerHTML = ART[t.k] || ('<span style="font-size:9vmin">' + t.e + '</span>');
+    b.setAttribute('aria-label', t.label);
+    b.addEventListener('click', function () { onTile(t, b); });
+    tilesEl.appendChild(b);
+  });
+
+  function tintOf(hex) {
+    var n = parseInt(String(hex).slice(1), 16);
+    var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    return 'rgb(' + Math.round(r + (255 - r) * 0.82) + ',' +
+      Math.round(g + (255 - g) * 0.82) + ',' + Math.round(b + (255 - b) * 0.82) + ')';
+  }
+
+  /* ---------- sending ---------- */
+  var busy = false;
+
+  function onTile(t, el) {
+    if (busy) return;
+    if (!CONFIG.endpoint || !CONFIG.token) { openSetup(''); return; }
+    busy = true;
+    pop();
+    el.classList.add('sent');
+    setTimeout(function () { el.classList.remove('sent'); }, 450);
+    celebrate();
+    send({ type: t.k });
+    setTimeout(function () { busy = false; }, 900);
+  }
+
+  function send(payload) {
+    if (!CONFIG.endpoint || !CONFIG.token) { openSetup(''); return; }
+    payload.cid = payload.cid || uid();
+    payload.token = CONFIG.token;
+    deliver(payload).then(function () {
+      badToken = 0;
+    }).catch(function (err) {
+      if (err && err.bad) {
+        badToken++;
+        // Twice in a row means the link saved on this iPad is not the right one.
+        if (badToken >= 2) openSetup('The link saved on this iPad is not working. Paste it again.');
+        return;
+      }
+      if (err && err.drop) return;
+      if (queue.length < 30) queue.push(payload);
+    });
+  }
+
+  /* One request, two ways to get it there.
+     Google's web app answers a text/plain POST with a redirect, and the redirect
+     target is the one that sends the cross-origin header, so the JSON reply is
+     readable. text/plain also means no preflight, which Apps Script cannot answer.
+     If the reply cannot be read at all - no CORS, a captive wifi page - the same
+     body is posted again blind, which still lands. The server drops the second
+     copy by cid, so neither route can make two requests. */
+  function deliver(p) {
+    var body = JSON.stringify(p);
+    var head = { 'Content-Type': 'text/plain;charset=utf-8' };
+
+    function blind() {
+      return fetch(CONFIG.endpoint, {
+        method: 'POST', mode: 'no-cors', headers: head, body: body
+      }).then(function () { return { ok: true, blind: true }; });
+    }
+
+    var opts = { method: 'POST', mode: 'cors', headers: head, body: body, redirect: 'follow' };
+    // keepalive is capped at 64 KB of body; only the little tile taps use it.
+    if (body.length < 32000) opts.keepalive = true;
+
+    return fetch(CONFIG.endpoint, opts)
+      .then(function (r) { return r.text(); })
+      .then(function (txt) {
+        var res = null;
+        try { res = JSON.parse(txt); } catch (e) {}
+        if (res && res.ok) return res;
+        if (res && res.error === 'bad token') { var a = new Error('bad token'); a.bad = true; throw a; }
+        if (res && res.error === 'too many') { var b = new Error('too many'); b.drop = true; throw b; }
+        return blind();
+      })
+      .catch(function (err) {
+        if (err && (err.bad || err.drop)) throw err;
+        return blind();
+      });
+  }
+
+  /* ---------- a queue that keeps trying, quietly ---------- */
+  var queue = [];
+  setInterval(function () {
+    if (!queue.length) return;
+    if (!CONFIG.endpoint || !CONFIG.token) return;
+    var p = queue.shift();
+    deliver(p).catch(function (err) {
+      if (err && err.drop) return;
+      if (queue.length < 30) queue.push(p);
+    });
+  }, 5000);
+  window.addEventListener('online', function () {
+    if (!CONFIG.endpoint || !CONFIG.token) return;
+    var q = queue.slice(); queue.length = 0;
+    q.forEach(function (p) { deliver(p).catch(function () { if (queue.length < 30) queue.push(p); }); });
+  });
+
+  /* ---------- the big tick ---------- */
+  var hideTimer = null;
+  var SPARKS = ['#FFD966', '#FF8FA3', '#8FE3FF', '#B9F5C8', '#FFB86B', '#C9B6FF', '#FFFFFF', '#7BE495'];
+
+  function celebrate() {
+    chime();
+    if (navigator.vibrate) { try { navigator.vibrate(18); } catch (e) {} }
+    confettiEl.innerHTML = '';
+    for (var i = 0; i < 10; i++) {
+      var dot = document.createElement('i');
+      var angle = (Math.PI * 2 * i) / 10 + Math.random() * 0.4;
+      var dist = 26 + Math.random() * 16;
+      dot.style.setProperty('--dx', (Math.cos(angle) * dist).toFixed(1) + 'vmin');
+      dot.style.setProperty('--dy', (Math.sin(angle) * dist).toFixed(1) + 'vmin');
+      dot.style.background = SPARKS[i % SPARKS.length];
+      dot.style.animationDelay = (i * 14) + 'ms';
+      confettiEl.appendChild(dot);
+    }
+    doneEl.classList.add('on');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(function () { doneEl.classList.remove('on'); }, 1900);
+  }
+
+  /* ---------- the record button ---------- */
+  var recorder = null, chunks = [], startedAt = 0, capTimer = null;
+
+  if (!VOICE) {
+    // Off by default: on an iPad the file picker offers the camera and records
+    // video, and a video will not play as a voice note.
+    recEl.style.display = 'none';
+  } else {
+    recEl.innerHTML = ART.voice;
+
+    recEl.addEventListener('click', function () {
+      if (busy) return;
+      if (!CONFIG.endpoint || !CONFIG.token) { openSetup(''); return; }
+      if (MIC) return record();
+      // Everywhere else (including Google-hosted pages, where the mic API is
+      // blocked) this opens the device's own recorder, which always works.
+      boop();
+      try { pickEl.click(); } catch (e) {}
+    });
+
+    pickEl.addEventListener('change', function () {
+      var f = pickEl.files && pickEl.files[0];
+      pickEl.value = '';
+      if (!f) return;
+      readAndSend(f);
+    });
+
+  }
+
+  /* Permission refused, or no microphone at all.
+     On an iPad the file picker behind this button offers the camera and records
+     video, and a video will not play as a voice note - that is the bug the whole
+     move to GitHub Pages was for. So on iOS the button just nudges, and the next
+     tap asks again; anywhere else the picker is a normal file chooser. */
+  function micRefused() {
+    boop();
+    var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (ios) {
+      recEl.classList.add('refused');
+      setTimeout(function () { recEl.classList.remove('refused'); }, 1300);
+      return;
+    }
+    try { pickEl.click(); } catch (e) {}
+  }
+
+  function readAndSend(file) {
+    if (busy) return;
+    busy = true;
+    var r = new FileReader();
+    r.onload = function () {
+      var s = String(r.result || '');
+      var b64 = s.slice(s.indexOf(',') + 1);
+      celebrate();
+      send({ type: 'voice', audio: b64, mime: file.type || 'audio/mp4' });
+      setTimeout(function () { busy = false; }, 900);
+    };
+    r.onerror = function () { busy = false; };
+    r.readAsDataURL(file);
+  }
+
+  function record() {
+    if (recorder && recorder.state === 'recording') {
+      recorder.stop();
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      var type = window.MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '';
+      recorder = type ? new MediaRecorder(stream, { mimeType: type }) : new MediaRecorder(stream);
+      chunks = [];
+      startedAt = Date.now();
+      recorder.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      clearTimeout(capTimer);
+      capTimer = setTimeout(function () {
+        if (recorder && recorder.state === 'recording') recorder.stop();
+      }, 60000);
+      recorder.onstop = function () {
+        clearTimeout(capTimer);
+        stream.getTracks().forEach(function (t) { t.stop(); });
+        recEl.classList.remove('listening');
+        var blob = new Blob(chunks, { type: recorder.mimeType || 'audio/mp4' });
+        if (blob.size < 600) { boop(); return; }   // too short to be anything
+        var fr = new FileReader();
+        fr.onload = function () {
+          var s = String(fr.result || '');
+          celebrate();
+          send({
+            type: 'voice',
+            audio: s.slice(s.indexOf(',') + 1),
+            mime: String(blob.type || 'audio/mp4').split(';')[0],
+            dur: Math.round((Date.now() - startedAt) / 1000)
+          });
+        };
+        fr.readAsDataURL(blob);
+      };
+      recEl.classList.add('listening');
+      boop();
+      recorder.start();
+    }).catch(function () { micRefused(); });
+  }
+
+
+  /* ---------- where the app is, kept on this iPad ----------
+     The page is public (GitHub Pages serves it from a public repository), so the
+     address and the key are not written into the file. They are pasted once, on
+     the iPad that uses the app, and kept here. A cookie as well as local storage,
+     because a home-screen app and Safari do not always share the second one. */
+  var CFG_KEY = 'fofoIncCfg';
+  var CONFIG = readConfig();
+  var badToken = 0;
+  var setupEl = null;
+
+  function readConfig() {
+    var raw = '';
+    try { raw = localStorage.getItem(CFG_KEY) || ''; } catch (e) {}
+    if (!raw) {
+      var m = document.cookie.match(/(?:^|;\s*)fofo_cfg=([^;]+)/);
+      if (m) { try { raw = decodeURIComponent(m[1]); } catch (e) { raw = ''; } }
+    }
+    if (!raw) return {};
+    try { return JSON.parse(raw) || {}; } catch (e) { return {}; }
+  }
+
+  function writeConfig(c) {
+    var s = JSON.stringify({ endpoint: c.endpoint, token: c.token });
+    try { localStorage.setItem(CFG_KEY, s); } catch (e) {}
+    try {
+      document.cookie = 'fofo_cfg=' + encodeURIComponent(s) + ';path=/;max-age=31536000;SameSite=Lax' +
+        (location.protocol === 'https:' ? ';Secure' : '');
+    } catch (e) {}
+  }
+
+  /* One paste. The control panel link carries both halves:
+     https://script.google.com/macros/s/AKfy.../exec?p=admin&k=thekey */
+  function parseLink(raw) {
+    if (!raw) return { error: 'Paste the link first.' };
+    var u;
+    try { u = new URL(raw); } catch (e) { return { error: 'That is not a link. It starts with https://' }; }
+    if (u.searchParams.get('p') === 'farida') {
+      return { error: 'That is Farida\u2019s link. Use your own control panel link, the one with p=admin.' };
+    }
+    var path = u.pathname.replace(/\/+$/, '');
+    if (!/\/exec$/.test(path)) return { error: 'That link does not end in /exec. Copy the whole web app link.' };
+    var k = u.searchParams.get('k');
+    if (!k) return { error: 'That link has no key on the end. Open your control panel and copy the address bar.' };
+    return { endpoint: u.origin + path, token: k };
+  }
+
+  function openSetup(message) {
+    if (setupEl) { if (message) setMsg(message); return; }
+    var wrap = document.createElement('div');
+    wrap.id = 'setup';
+    wrap.innerHTML =
+      '<div class="sheet">' +
+        '<div class="kicker">Fofo Inc</div>' +
+        '<h1>One-time setup</h1>' +
+        '<p>Paste your <b>control panel link</b>. It is the link the app emailed you, or the address bar while your panel is open. It ends with <code>?p=admin&amp;k=…</code></p>' +
+        '<input id="su-in" type="url" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ' +
+          'placeholder="https://script.google.com/macros/s/…/exec?p=admin&amp;k=…">' +
+        '<button id="su-go" type="button">Save</button>' +
+        '<p id="su-msg" class="msg"></p>' +
+        '<p class="fine">This is kept on this iPad only. It is not in the file, because the GitHub page is public.</p>' +
+      '</div>';
+    document.body.appendChild(wrap);
+    setupEl = wrap;
+
+    var inp = document.getElementById('su-in');
+    var btn = document.getElementById('su-go');
+
+    function save() {
+      var got = parseLink((inp.value || '').trim());
+      if (got.error) { setMsg(got.error); return; }
+      CONFIG.endpoint = got.endpoint;
+      CONFIG.token = got.token;
+      writeConfig(CONFIG);
+      btn.disabled = true;
+      setMsg('Saved. Checking it can be reached…');
+      fetch(CONFIG.endpoint + '?p=health', { method: 'GET', mode: 'cors', cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          btn.disabled = false;
+          if (j && j.ok) { closeSetup(); return; }
+          setMsg('That link answered, but not like the app. Check it is the whole link.');
+        })
+        .catch(function () {
+          btn.disabled = false;
+          setMsg('Saved, but it could not be reached. If this iPad has no internet it will work once it does.');
+          setTimeout(closeSetup, 2600);
+        });
+    }
+
+    btn.addEventListener('click', save);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') save(); });
+    setTimeout(function () { try { inp.focus(); } catch (e) {} }, 120);
+  }
+
+  function setMsg(t) {
+    var m = document.getElementById('su-msg');
+    if (m) m.textContent = t;
+  }
+
+  function closeSetup() {
+    if (!setupEl) return;
+    setupEl.parentNode.removeChild(setupEl);
+    setupEl = null;
+    if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  }
+
+  if (!CONFIG.endpoint || !CONFIG.token || location.hash.indexOf('setup') >= 0) openSetup('');
+  window.addEventListener('hashchange', function () {
+    if (location.hash.indexOf('setup') >= 0) openSetup('');
+  });
+
+  /* ---------- small utilities ---------- */
+  function uid() {
+    var s = '';
+    for (var i = 0; i < 4; i++) s += Math.random().toString(36).slice(2, 8);
+    return s;
+  }
+
+  // Nothing here should ever scroll, zoom or select.
+  document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
+  document.addEventListener('touchmove', function (e) {
+    if (setupEl && setupEl.contains(e.target)) return;   // the grown-up sheet scrolls
+    e.preventDefault();
+  }, { passive: false });
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  // Keep the screen on while the app is open, where the browser allows it.
+  var wake = null;
+  function keepAwake() {
+    if (!navigator.wakeLock) return;
+    navigator.wakeLock.request('screen').then(function (l) {
+      wake = l;
+      l.addEventListener('release', function () { wake = null; });
+    }).catch(function () {});
+  }
+  keepAwake();
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && !wake) keepAwake();
+  });
+
+  // Unlock sound on the very first touch (iOS needs a gesture).
+  document.addEventListener('touchstart', function once() {
+    audio();
+    document.removeEventListener('touchstart', once);
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
