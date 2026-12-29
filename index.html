@@ -165,8 +165,6 @@
   <button id="rec" aria-label="Say something"></button>
 </div>
 
-<input id="pick" type="file" accept="audio/*" capture="microphone" style="position:fixed;left:-9999px;top:0;opacity:0;">
-
 <div id="done" aria-hidden="true">
   <div class="confetti" id="confetti"></div>
   <div class="disc"><svg viewBox="0 0 100 100"><path d="M25 53 L44 72 L77 31"/></svg></div>
@@ -187,15 +185,8 @@
      used for the email and the control panel; here everything is candy. */
   var TINT = { water:'#D8F1FF', snack:'#FFE7D6', help:'#D9F6E4', play:'#EADFFF' };
 
-  /* Nothing blocks the microphone on a page GitHub serves, so the one-tap
-     recorder is the real path here: tap, speak, tap, gone. Where the browser
-     has no recorder at all the button stays hidden, because on an iPad the
-     fallback opens the camera and records video instead. */
-  var CAN_RECORD = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
-  var MIC = CAN_RECORD;
-  var VOICE = CAN_RECORD;
   var $ = function (id) { return document.getElementById(id); };
-  var tilesEl = $('tiles'), recEl = $('rec'), pickEl = $('pick'), doneEl = $('done'), confettiEl = $('confetti');
+  var tilesEl = $('tiles'), recEl = $('rec'), doneEl = $('done'), confettiEl = $('confetti');
 
   /* ---------- manifest (so it installs like a real app) ---------- */
   (function () {
@@ -458,88 +449,85 @@
     hideTimer = setTimeout(function () { doneEl.classList.remove('on'); }, 1900);
   }
 
-  /* ---------- the record button ---------- */
-  var recorder = null, chunks = [], startedAt = 0, capTimer = null;
+  /* ---------- the record button ----------
+     Microphone only. This page has no file input, so it cannot open the camera
+     or make a video. If recording fails, it says why. */
+  var recorder = null, starting = false, micStream = null, capTimer = null;
 
-  if (!VOICE) {
-    // Off by default: on an iPad the file picker offers the camera and records
-    // video, and a video will not play as a voice note.
-    recEl.style.display = 'none';
-  } else {
-    recEl.innerHTML = ART.voice;
+  recEl.innerHTML = ART.voice;
+  recEl.addEventListener('click', function () {
+    // Stopping always works, even just after a tile tap.
+    if (recorder) { stopRecording(); return; }
+    if (busy || starting) return;
+    if (!CONFIG.endpoint || !CONFIG.token) { openSetup(''); return; }
+    record();
+  });
 
-    recEl.addEventListener('click', function () {
-      if (busy) return;
-      if (!CONFIG.endpoint || !CONFIG.token) { openSetup(''); return; }
-      if (MIC) return record();
-      // Everywhere else (including Google-hosted pages, where the mic API is
-      // blocked) this opens the device's own recorder, which always works.
-      boop();
-      try { pickEl.click(); } catch (e) {}
-    });
-
-    pickEl.addEventListener('change', function () {
-      var f = pickEl.files && pickEl.files[0];
-      pickEl.value = '';
-      if (!f) return;
-      readAndSend(f);
-    });
-
+  function stopRecording() {
+    if (recorder && recorder.state === 'recording') recorder.stop();
   }
 
-  /* Permission refused, or no microphone at all.
-     On an iPad the file picker behind this button offers the camera and records
-     video, and a video will not play as a voice note - that is the bug the whole
-     move to GitHub Pages was for. So on iOS the button just nudges, and the next
-     tap asks again; anywhere else the picker is a normal file chooser. */
-  function micRefused() {
-    boop();
-    var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    if (ios) {
-      recEl.classList.add('refused');
-      setTimeout(function () { recEl.classList.remove('refused'); }, 1300);
-      return;
-    }
-    try { pickEl.click(); } catch (e) {}
+  /* The stream is kept, muted, between recordings so iOS does not ask for
+     permission on every tap. It is released when the app leaves the screen. */
+  function getMic() {
+    var live = micStream && micStream.getAudioTracks().some(function (t) { return t.readyState === 'live' && !t.muted; });
+    if (live) return Promise.resolve(micStream);
+    releaseMic();
+    return navigator.mediaDevices.getUserMedia({ audio: true, video: false })
+      .then(function (stream) { micStream = stream; return stream; });
   }
 
-  function readAndSend(file) {
-    if (busy) return;
-    busy = true;
-    var r = new FileReader();
-    r.onload = function () {
-      var s = String(r.result || '');
-      var b64 = s.slice(s.indexOf(',') + 1);
-      celebrate();
-      send({ type: 'voice', audio: b64, mime: file.type || 'audio/mp4' });
-      setTimeout(function () { busy = false; }, 900);
-    };
-    r.onerror = function () { busy = false; };
-    r.readAsDataURL(file);
+  function setMic(on) {
+    if (micStream) micStream.getAudioTracks().forEach(function (t) { t.enabled = on; });
   }
+
+  function releaseMic() {
+    if (micStream) micStream.getTracks().forEach(function (t) { t.stop(); });
+    micStream = null;
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    if (recorder && recorder.state === 'recording') recorder.stop();   // send what was said
+    else releaseMic();
+  });
 
   function record() {
-    if (recorder && recorder.state === 'recording') {
-      recorder.stop();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+      micFailed('unsupported');
       return;
     }
-    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
-      var type = window.MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '';
-      recorder = type ? new MediaRecorder(stream, { mimeType: type }) : new MediaRecorder(stream);
-      chunks = [];
-      startedAt = Date.now();
-      recorder.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
-      clearTimeout(capTimer);
-      capTimer = setTimeout(function () {
-        if (recorder && recorder.state === 'recording') recorder.stop();
-      }, 60000);
-      recorder.onstop = function () {
-        clearTimeout(capTimer);
-        stream.getTracks().forEach(function (t) { t.stop(); });
-        recEl.classList.remove('listening');
-        var blob = new Blob(chunks, { type: recorder.mimeType || 'audio/mp4' });
-        if (blob.size < 600) { boop(); return; }   // too short to be anything
+    starting = true;
+    boop();
+    getMic().then(function (stream) {
+      setMic(true);
+      var types = ['audio/mp4', 'audio/webm'];
+      var type = '';
+      for (var i = 0; i < types.length && !type; i++) {
+        if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(types[i])) type = types[i];
+      }
+      var r = type ? new MediaRecorder(stream, { mimeType: type }) : new MediaRecorder(stream);
+      var chunks = [], startedAt = Date.now();
+
+      r.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      r.onerror = function (e) {
+        reset();
+        releaseMic();
+        micFailed((e.error && e.error.name) || 'recorder error');
+      };
+      r.onstop = function () {
+        if (recorder !== r) return;   // already failed
+        var secs = (Date.now() - startedAt) / 1000;
+        reset();
+        if (document.visibilityState === 'hidden') releaseMic();
+        var mime = String((chunks[0] && chunks[0].type) || r.mimeType || type || 'audio/mp4').split(';')[0];
+        var blob = new Blob(chunks, { type: mime });
+        if (blob.size < 600) {
+          if (secs < 1) { boop(); return; }   // a double tap
+          releaseMic();
+          micFailed('empty recording');
+          return;
+        }
         var fr = new FileReader();
         fr.onload = function () {
           var s = String(fr.result || '');
@@ -547,16 +535,53 @@
           send({
             type: 'voice',
             audio: s.slice(s.indexOf(',') + 1),
-            mime: String(blob.type || 'audio/mp4').split(';')[0],
-            dur: Math.round((Date.now() - startedAt) / 1000)
+            mime: mime,
+            dur: Math.round(secs)
           });
         };
         fr.readAsDataURL(blob);
       };
+
+      r.start();
+      recorder = r;
+      starting = false;
       recEl.classList.add('listening');
-      boop();
-      recorder.start();
-    }).catch(function () { micRefused(); });
+      capTimer = setTimeout(stopRecording, 60000);
+    }).catch(function (err) {
+      reset();
+      releaseMic();
+      micFailed((err && err.name) || 'unknown');
+    });
+  }
+
+  function reset() {
+    clearTimeout(capTimer);
+    recorder = null;
+    starting = false;
+    setMic(false);
+    recEl.classList.remove('listening');
+  }
+
+  /* Shake for her, and a short plain reason for the grown-up. */
+  function micFailed(code) {
+    boop();
+    recEl.classList.add('refused');
+    setTimeout(function () { recEl.classList.remove('refused'); }, 900);
+    if (setupEl) return;
+    var why =
+      code === 'NotAllowedError' ? 'The microphone was not allowed. Close the app, open it again, tap the pink button and choose Allow.' :
+      code === 'unsupported' ? 'This iPad cannot record from a web page like this. Check that iPadOS is up to date.' :
+      'The microphone did not record. Close the app fully, open it again and retry.';
+    var wrap = document.createElement('div');
+    wrap.id = 'setup';
+    wrap.innerHTML =
+      '<div class="sheet"><h1>Voice note not sent</h1><p></p><p class="fine"></p>' +
+      '<button type="button">OK</button></div>';
+    wrap.querySelector('p').textContent = why;
+    wrap.querySelector('.fine').textContent = 'Code: ' + code;
+    wrap.querySelector('button').addEventListener('click', closeSetup);
+    document.body.appendChild(wrap);
+    setupEl = wrap;
   }
 
 
